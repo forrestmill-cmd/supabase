@@ -27,7 +27,6 @@ Eval('Assistant', {
   data: () => dataset,
   task: async (input) => {
     const modelEntry = getAssistantModelEntry(DEFAULT_ASSISTANT_BASE_MODEL_ID)
-    if (!modelEntry) throw new Error('Default assistant model not found')
     const modelResponse = await getModel({ provider: 'openai', modelEntry })
     if (modelResponse.error) throw modelResponse.error
 
